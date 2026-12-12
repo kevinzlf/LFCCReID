@@ -12,11 +12,23 @@
 # Format: <64 hex chars>  <path>
 #
 # ---------------------------------------------------------------------------
-# Encoder checkpoints (NOT redistributed here; download from the original
-# authors and confirm the digest matches before use)
+# Encoder checkpoints trained by the authors, distributed through the Baidu
+# Netdisk share linked in README.md under "Data and checkpoints".
+# Place them in ckpt/ before running the verification.
 # ---------------------------------------------------------------------------
-# <hash>  ckpt/prcc_csci.pth
-# <hash>  ckpt/differ_ltcc.pth
+1f3d6b4e1b7c1c040c80c5d33c5b02cb07acccbbd06b343bafa3dbad93765807  ckpt/resnet50_prcc.pth
+ac5ddfd0e763ed4966524009c680795a4e1c24d817e131b402278caee5d652b3  ckpt/resnet50_ltcc.pth
+a7da2b05d50bc65883c8e47eeb954486529511f6468b60def67aa240236faf62  ckpt/dinov3b_prcc.pth
+78ea46c9a8b48c93ffee378195bdfe42f3a52ab7863c1e6842a5eedfd7ddb83a  ckpt/dinov3b_ltcc.pth
+c890d997c9907fdc54252a636449a718336dc4e8b9b451e32733fc1f2d739123  ckpt/market1501.pth
+#
+# ---------------------------------------------------------------------------
+# Third-party checkpoints (NOT redistributed; obtain from the original authors,
+# then uncomment and fill in the digest you obtain so later runs can be checked)
+# ---------------------------------------------------------------------------
+# <hash>  ckpt/prcc_csci.pth        CSCI authors
+# <hash>  ckpt/differ_ltcc.pth      DIFFER authors
+# <hash>  ckpt/c2r_reid.pth         C2R-ReID authors
 #
 # ---------------------------------------------------------------------------
 # Feature dumps produced by this repository

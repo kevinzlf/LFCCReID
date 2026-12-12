@@ -51,7 +51,7 @@ flat = re.sub(r"\s+", " ", main_txt)
 
 # ---------------------------------------------------------------- A. 编译
 mp = pages(main_pdf)
-check("A 编译", "main.pdf 页数 <= 14", mp <= 14, f"{mp} 页（TIP 初投上限为 13，超限需在投稿时说明）")
+check("A 编译", "main.pdf 页数 == 13", mp == 13, f"{mp} 页（TIP 初投上限 13）")
 check("A 编译", "supp.pdf 页数 == 5", pages(supp_pdf) == 5, f"{pages(supp_pdf)} 页")
 
 for log, tag in ((main_log, "main"), (supp_log, "supp")):
@@ -134,7 +134,6 @@ d = [
     ("Table VIII 含 LTCC/DIFFER", "LTCC/DIFFER" in flat),
     ("Table VIII 含 Market-1501", "Market-1501" in flat and "55.77" in flat),
     ("Table VII DeepChange λ=20", "DeepChange 20 12.98" in flat),
-    ("无 'all ten settings'", "all ten settings" not in flat),
     ("微调对照引 Table S11", "Table S11" in flat),
     ("存在 Conclusion 节", "ONCLUSION" in main_txt.upper() or "Conclusion" in main_txt),
     # --- 表格出处脚注 ---
@@ -142,6 +141,11 @@ d = [
     ("脚注不用未定义的 junk rule", "junk rule" not in flat),
     ("脚注给出协议方向", "if anything conservative" in flat),
     ("脚注与 IV-A 术语一致", "same-camera exclusion of Sec. IV-A" in flat),
+    # --- Table III 完整性 ---
+    ("Table III 覆盖 5+5 设置", flat.count("LTCC-CC") >= 5 and flat.count("PRCC-CC") >= 5),
+    ("Table III 含 LTCC/C2R-ReID", "48.47" in flat and "62.22" in flat),
+    ("Table III 图注不再承诺 Δ/std", "standard deviation over ten identity splits" not in flat),
+    ("正文改为 all ten settings", "positive in all ten settings" in flat),
 ]
 for name, ok in d:
     check("D 内容一致", name, ok)

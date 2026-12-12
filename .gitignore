@@ -52,3 +52,7 @@ tools/ingest_dataset.sh
 REVIEW_TIP_fixplan.md
 overleaf_README_en.txt
 overleaf_en.zip
+
+# staged checkpoint folder for upload (the weights themselves are distributed
+# through Baidu Netdisk, not through git)
+weights/

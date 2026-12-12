@@ -1,19 +1,23 @@
 # Gallery Prototype Refinement (GPR)
 
-Label-free post-processing for cloth-changing person re-identification.
+Training-free post-processing for cloth-changing person re-identification.
 
-Gallery Prototype Refinement (GPR) is a label-free post-processing step for
-cloth-changing person re-identification. It requires no training, no labels, no
-auxiliary modality, and no change to the encoder: it takes the gallery features a
-frozen model already produces, clusters them, and matches each query against cluster
-centroids rather than against individual images.
+> **Status:** the manuscript is under review. The code and the checkpoints are
+> released so that the reported numbers can be checked during review.
+
+Gallery Prototype Refinement (GPR) is a training-free post-processing step for
+cloth-changing person re-identification. It requires no training, no auxiliary
+modality, and no change to the encoder: it takes the gallery features a frozen model
+already produces, clusters them, and matches each query against cluster centroids
+rather than against individual images. The partition itself uses no labels; the single
+weight is calibrated once on a small probe set and then fixed.
 
 The starting point is a measurement rather than an assumption. Re-ranking, the standard
 gallery-side correction in general re-identification, assumes that a query's nearest
 neighbours share its identity. After a change of clothing that assumption inverts: the
 true match leaves the neighbourhood while a similarly dressed stranger enters it. On
 PRCC, six re-ranking configurations change mean average precision by exactly zero on
-three encoders; on LTCC they degrade it. Query expansion, which needs only one-way
+each encoder we test; on LTCC they degrade it. Query expansion, which needs only one-way
 similarity, still gains 6.3 mAP on the same features, so the failure is specific to
 reciprocity rather than to neighbourhood methods in general.
 
@@ -27,16 +31,18 @@ scored on the other, and a comparable gain appears on Market-1501, where no clot
 change occurs.
 
 The paper also reports where the refinement does not help --- singleton clusters,
-correlated frames, impure clusters, and rankings that are already consistent --- and
+correlated frames, impure clusters, rankings that are already consistent, and a domain
+gap --- and
 closes with an evaluation point: transductive post-processing changes the retrieval
 granularity, so two mAP numbers are comparable only if that granularity agrees.
 
 This repository contains the implementation, the evaluation protocol, and the scripts
-that produce every number and figure in the paper. It does not contain the datasets or
-the third-party checkpoints: both must be obtained from their original sources under
-their own licences, which are not covered by the licence of this code. A SHA-256
-checksum file records the exact checkpoints and feature dumps used, so that a
-reproduction can confirm it is running against the same artifacts.
+that produce every number and figure in the paper. It does not contain the datasets.
+The encoders we trained are distributed through the Baidu Netdisk share below;
+third-party checkpoints must be obtained from their original sources under their own
+licences, which are not covered by the licence of this code. A SHA-256 checksum file
+records the exact artifacts used, so that a reproduction can confirm it is running
+against the same data.
 
 ---
 
@@ -80,7 +86,24 @@ the paired-bootstrap interval over queries.
 
 ## Data and checkpoints
 
-No dataset or third-party checkpoint is redistributed here.
+**The encoders we trained are on Baidu Netdisk**, with the SHA-256 digests that
+`CHECKSUMS.sha256` verifies:
+
+> **Baidu Netdisk:** `[SHARE LINK TO BE FILLED]` — extraction code: `[CODE]`
+
+| File | Size | Encoder / benchmark |
+|---|---|---|
+| `ckpt/resnet50_prcc.pth` | 91 MB | ResNet-50 trained on PRCC |
+| `ckpt/resnet50_ltcc.pth` | 91 MB | ResNet-50 trained on LTCC |
+| `ckpt/dinov3b_prcc.pth` | 327 MB | DINOv3-B trained on PRCC |
+| `ckpt/dinov3b_ltcc.pth` | 327 MB | DINOv3-B trained on LTCC |
+| `ckpt/market1501.pth` | 96 MB | ResNet-50 trained on Market-1501 |
+
+These are the frozen encoders the paper evaluates. GPR itself has no weights: it is
+a post-processing step, so any encoder can be substituted.
+
+**No dataset and no third-party checkpoint is redistributed here**, because their
+licences do not clearly permit it.
 
 | Asset | Obtain from |
 |---|---|
@@ -93,7 +116,7 @@ No dataset or third-party checkpoint is redistributed here.
 | CSCI checkpoint | the CSCI authors; check whether their licence permits redistribution |
 | DIFFER checkpoint | the DIFFER authors; same check |
 
-Once obtained, verify them against `CHECKSUMS.sha256`:
+Once the files are in place, verify them against `CHECKSUMS.sha256`:
 
 ```
 sha256sum -c CHECKSUMS.sha256
@@ -108,11 +131,11 @@ third-party checkpoint, each of which remains under its original terms.
 ## Citation
 
 ```
-@article{gpr2026,
-  title   = {Gallery Prototype Refinement: Training-Free Test-Time Calibration for
-             Cloth-Changing Person Re-Identification},
-  author  = {<authors>},
-  journal = {IEEE Transactions on Image Processing},
-  year    = {2026}
+@unpublished{gpr2026,
+  title  = {Gallery Prototype Refinement: Training-Free Test-Time Calibration for
+            Cloth-Changing Person Re-Identification},
+  author = {<authors>},
+  note   = {Manuscript under review, IEEE Transactions on Image Processing},
+  year   = {2026}
 }
 ```
