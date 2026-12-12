@@ -89,7 +89,8 @@ the paired-bootstrap interval over queries.
 **The encoders we trained are on Baidu Netdisk**, with the SHA-256 digests that
 `CHECKSUMS.sha256` verifies:
 
-> **Baidu Netdisk:** `[SHARE LINK TO BE FILLED]` — extraction code: `[CODE]`
+> **Baidu Netdisk:** <https://pan.baidu.com/s/1sYVMeIgNYjfyF8bOPchi5Q?pwd=13uy>
+> — extraction code: `13uy`
 
 | File | Size | Encoder / benchmark |
 |---|---|---|
