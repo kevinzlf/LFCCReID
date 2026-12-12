@@ -1,0 +1,27 @@
+# SHA-256 checksums of the artifacts used in the paper.
+#
+# Rationale for SHA-256: it is the current default for artifact integrity.
+# MD5 and SHA-1 are not used because practical collision attacks exist against
+# both, which would let a file be swapped while keeping its digest.
+#
+# Regenerate with:
+#   sha256sum <file> >> CHECKSUMS.sha256
+# Verify with:
+#   sha256sum -c CHECKSUMS.sha256
+#
+# Format: <64 hex chars>  <path>
+#
+# ---------------------------------------------------------------------------
+# Encoder checkpoints (NOT redistributed here; download from the original
+# authors and confirm the digest matches before use)
+# ---------------------------------------------------------------------------
+# <hash>  ckpt/prcc_csci.pth
+# <hash>  ckpt/differ_ltcc.pth
+#
+# ---------------------------------------------------------------------------
+# Feature dumps produced by this repository
+# ---------------------------------------------------------------------------
+# <hash>  results/emb_csci/ltcc_zeroshot_emb.npz
+# <hash>  results/emb_ltcc_fixed/csci_cc.npz
+# <hash>  results/emb_ccvs/ccvs_zeroshot.npz
+# <hash>  results/emb_csci/ccvid_zeroshot.npz

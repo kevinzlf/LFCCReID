@@ -1,0 +1,7 @@
+{
+  "prcc_resnet50_3seeds": {"appearance": 26.55, "fused": 28.76, "delta": 2.21, "delta_std": 0.42, "oracle_delta": 3.89},
+  "prcc_dinov3b_20ep":     {"appearance": 29.88, "fused": 31.01, "delta": 1.14, "oracle_delta": 3.38},
+  "ltcc_resnet50":         {"appearance": 30.66, "fused": 31.22, "delta": 0.56, "oracle_delta": 0.66},
+  "control_random_prototype_delta": {"prcc": 0.0, "dino": 0.0, "ltcc": 0.0},
+  "nodes": "gain shrinks as the appearance baseline strengthens and as the oracle headroom shrinks; we capture 85% (LTCC), 34% (PRCC-DINO), 57% (PRCC-ResNet) of available headroom"
+}

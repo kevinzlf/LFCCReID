@@ -1,0 +1,38 @@
+{
+  "dataset": "PRCC",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "appearance_resnet50": {
+    "sc_mAP": {
+      "mean": 93.0,
+      "std": 0.97,
+      "values": [
+        92.738,
+        94.074,
+        92.184
+      ]
+    },
+    "cc_mAP": {
+      "mean": 26.55,
+      "std": 1.27,
+      "values": [
+        27.739,
+        26.691,
+        25.213
+      ]
+    },
+    "config": {
+      "epochs": 60,
+      "batch": 64,
+      "lr": 0.0035,
+      "backbone": "resnet50"
+    }
+  },
+  "silhouette_pca128": {
+    "sc_mAP": 9.65,
+    "cc_mAP": 5.13
+  }
+}

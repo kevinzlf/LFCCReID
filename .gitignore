@@ -1,0 +1,54 @@
+# third-party assets: copyrighted, do not redistribute
+refs/
+docs/abstracts_raw.json
+docs/*.pdf
+docs/*.docx
+
+# datasets and feature caches (large, regenerable)
+data/
+results/**/*.npz
+results/**/*.pkl
+
+# checkpoints (see README for download links where a licence forbids redistribution)
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# manuscripts and submission material
+overleaf/
+submission/
+paper/
+paper_gpr/
+paper_ijcv/
+paper_tip/
+paper_cn/
+
+# build artefacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+__pycache__/
+*.pyc
+
+# internal notes and process records (contain infrastructure details)
+docs/
+REVISION_LOG.md
+skills/
+overleaf_README.txt
+build_overleaf.py
+sync_ijcv.sh
+
+# internal dataset-ingestion script (contains NAS address)
+tools/ingest_dataset.sh
+
+# local tool state and review notes
+.workbuddy-ai/
+REVIEW_TIP_fixplan.md
+overleaf_README_en.txt
+overleaf_en.zip

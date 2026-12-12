@@ -1,0 +1,49 @@
+# IASG on PRCC. Numbers below are the planned configuration of the paper.
+data:
+  name: prcc
+  root: ~/datasets/reid/raws/PRCC
+  preset: prcc
+  height: 256
+  width: 128
+  batch_size: 64
+  num_workers: 8
+  protocol: cc            # cc | sc
+
+model:
+  backbone: resnet50
+  pretrained: true
+  num_functionals: 12
+  posterior_rank: 4
+  dropout: 0.0
+
+geometry:
+  teacher: smpl_hmr_frozen
+  teacher_cache: ~/datasets/reid/cache/prcc_teacher.npz
+  geo_start_epoch: 10
+  lambda_geo: 0.5         # weight of the Mahalanobis term after calibration
+  shrinkage_rho: 0.05
+  mahalanobis_lam: 0.001
+
+loss:
+  id: 1.0
+  triplet: 1.0
+  nll: 0.5
+  pinball: 0.5
+  interval: 0.5
+  monotonic: 0.2
+  rank: 0.1
+
+optim:
+  epochs: 120
+  lr: 3.5e-4
+  weight_decay: 5.0e-4
+  warmup_epochs: 10
+  scheduler: cosine
+
+eval:
+  tau: 0.5                # hard-abstention threshold, tuned on the calibration split
+  alphas: [0.05, 0.1, 0.2]
+  selective_fractions: [0.25, 0.5, 0.75, 1.0]
+
+seed: 0
+output_dir: runs/prcc_cc

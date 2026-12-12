@@ -1,0 +1,14 @@
+{
+  "setting": "cc",
+  "appearance": {"mAP": 0.2774, "R1": 0.2566},
+  "raw_beta": {"mAP": 0.0406},
+  "D1_prototypes": {"mAP": 0.1450},
+  "D2_lda": {"mAP": 0.0406},
+  "D3_parts": {"mAP": 0.0296},
+  "D3_parts_prototypes": {"mAP": 0.1067},
+  "D1+D2": {"mAP": 0.1464},
+  "G3_oracle_class_mean": {"mAP": 0.2393},
+  "fused_D1+D2": {"mAP": 0.2950, "delta": 0.0176, "p_value": 0.0},
+  "fused_oracle_class_mean": {"mAP": 0.3163, "delta": 0.0389, "p_value": 0.0},
+  "fused_CONTROL_random_prototypes": {"mAP": 0.2774, "delta": 0.0, "p_value": 0.414}
+}

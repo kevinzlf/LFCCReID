@@ -1,0 +1,176 @@
+{
+  "prcc_csci": [
+    {
+      "m": 1,
+      "gallery": 71,
+      "per_id": 1.0,
+      "base": 72.44,
+      "gpr": 72.44,
+      "gain": 0.0
+    },
+    {
+      "m": 2,
+      "gallery": 142,
+      "per_id": 2.0,
+      "base": 67.11,
+      "gpr": 67.11,
+      "gain": 0.0
+    },
+    {
+      "m": 4,
+      "gallery": 284,
+      "per_id": 4.0,
+      "base": 66.21,
+      "gpr": 69.25,
+      "gain": 3.05
+    },
+    {
+      "m": 8,
+      "gallery": 568,
+      "per_id": 8.0,
+      "base": 64.91,
+      "gpr": 71.39,
+      "gain": 6.48
+    },
+    {
+      "m": 16,
+      "gallery": 1136,
+      "per_id": 16.0,
+      "base": 63.18,
+      "gpr": 69.82,
+      "gain": 6.64
+    },
+    {
+      "m": 32,
+      "gallery": 2214,
+      "per_id": 31.2,
+      "base": 62.61,
+      "gpr": 70.75,
+      "gain": 8.15
+    },
+    {
+      "m": 0,
+      "gallery": 3384,
+      "per_id": 47.7,
+      "base": 62.42,
+      "gpr": 70.73,
+      "gain": 8.31
+    }
+  ],
+  "ltcc_resnet50": [
+    {
+      "m": 1,
+      "gallery": 45,
+      "per_id": 1.0,
+      "base": 37.73,
+      "gpr": 37.73,
+      "gain": 0.0
+    },
+    {
+      "m": 2,
+      "gallery": 90,
+      "per_id": 2.0,
+      "base": 37.56,
+      "gpr": 37.56,
+      "gain": 0.0
+    },
+    {
+      "m": 4,
+      "gallery": 180,
+      "per_id": 4.0,
+      "base": 31.5,
+      "gpr": 31.35,
+      "gain": -0.14
+    },
+    {
+      "m": 8,
+      "gallery": 360,
+      "per_id": 8.0,
+      "base": 30.84,
+      "gpr": 30.63,
+      "gain": -0.21
+    },
+    {
+      "m": 16,
+      "gallery": 720,
+      "per_id": 16.0,
+      "base": 29.29,
+      "gpr": 29.95,
+      "gain": 0.66
+    },
+    {
+      "m": 32,
+      "gallery": 1413,
+      "per_id": 31.4,
+      "base": 28.95,
+      "gpr": 30.28,
+      "gain": 1.33
+    },
+    {
+      "m": 0,
+      "gallery": 6019,
+      "per_id": 133.8,
+      "base": 30.66,
+      "gpr": 34.28,
+      "gain": 3.63
+    }
+  ],
+  "ccvid_zeroshot": [
+    {
+      "m": 1,
+      "gallery": 151,
+      "per_id": 1.0,
+      "base": 7.79,
+      "gpr": 7.79,
+      "gain": 0.0
+    },
+    {
+      "m": 2,
+      "gallery": 302,
+      "per_id": 2.0,
+      "base": 6.71,
+      "gpr": 6.71,
+      "gain": 0.0
+    },
+    {
+      "m": 4,
+      "gallery": 553,
+      "per_id": 3.7,
+      "base": 6.45,
+      "gpr": 6.56,
+      "gain": 0.11
+    },
+    {
+      "m": 8,
+      "gallery": 951,
+      "per_id": 6.3,
+      "base": 6.37,
+      "gpr": 6.67,
+      "gain": 0.29
+    },
+    {
+      "m": 16,
+      "gallery": 1074,
+      "per_id": 7.1,
+      "base": 6.62,
+      "gpr": 6.46,
+      "gain": -0.16
+    },
+    {
+      "m": 32,
+      "gallery": 1074,
+      "per_id": 7.1,
+      "base": 6.62,
+      "gpr": 6.46,
+      "gain": -0.16
+    },
+    {
+      "m": 0,
+      "gallery": 1074,
+      "per_id": 7.1,
+      "base": 6.62,
+      "gpr": 6.46,
+      "gain": -0.16
+    }
+  ]
+}

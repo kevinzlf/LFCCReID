@@ -1,0 +1,33 @@
+{
+  "prcc_cc_three_seeds": {
+    "seed0": {
+      "appearance": 27.74,
+      "fused": 29.5,
+      "delta": 1.76
+    },
+    "seed1": {
+      "appearance": 26.69,
+      "fused": 29.29,
+      "delta": 2.59
+    },
+    "seed2": {
+      "appearance": 25.21,
+      "fused": 27.48,
+      "delta": 2.27
+    }
+  },
+  "delta_mean": 2.21,
+  "delta_std": 0.42,
+  "ratio_delta_over_std": 5.3,
+  "controls": {
+    "random_prototype_gain": 0.0,
+    "random_p": 0.414,
+    "oracle_class_mean_fusion_delta": 3.89
+  },
+  "r3_fdr_gate": {
+    "certified_coverage_at_alpha_0.1": 0.0,
+    "aurc_margin": 0.8365,
+    "aurc_random": 0.9106,
+    "note": "margin ranks reliability, but a distribution-free FDR certificate is unattainable with 71 test identities"
+  }
+}
